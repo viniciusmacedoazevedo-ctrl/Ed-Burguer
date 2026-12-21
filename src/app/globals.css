@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+/*
+ * Paleta tirada da logo: tinta do cabelo, coral do rosto, sombra do coral.
+ * "gelo" é o cinza do fundo de estúdio das fotos; "cheddar" só em detalhes.
+ */
+@theme {
+  --color-tinta: #161616;
+  --color-carvao: #222121;
+  --color-coral: #d9643f;
+  --color-brasa: #9c3827;
+  --color-gelo: #e9e9ee;
+  --color-cinza: #5f5e63;
+  --color-nevoa: #a9a8ae;
+  --color-cheddar: #f6b02c;
+
+  --font-titulo: var(--fonte-titulo), "Arial Black", sans-serif;
+  --font-texto: var(--fonte-texto), system-ui, sans-serif;
+
+  --ease-prensa: cubic-bezier(0.2, 0.9, 0.25, 1);
+
+  /* Silhueta de pão: topo redondo, base quase reta. */
+  --radius-pao: 1.5rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--color-tinta);
+    color: var(--color-tinta);
+    font-family: var(--font-texto);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-weight: 400; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--color-cheddar); outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: var(--color-cheddar); color: var(--color-tinta); }
+  button { cursor: pointer; }
+}
+
+@utility titulo {
+  font-family: var(--font-titulo);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+@utility margem {
+  padding-inline: clamp(1.25rem, 4.5vw, 5rem);
+}
+
+@utility pao {
+  border-radius: var(--radius-pao) var(--radius-pao) 0.5rem 0.5rem;
+}
+
+@utility pao-grande {
+  border-radius: clamp(3rem, 12vw, 11rem) clamp(3rem, 12vw, 11rem) 1rem 1rem;
+}
+
+/* Padrão de rostos da embalagem da casa. */
+@utility embalagem {
+  background-image: url("/marca/padrao.svg");
+  background-size: 220px auto;
+}
+
+/* Granulado sutil sobre fundos escuros. */
+@utility grao {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("/marca/grao.png");
+    background-size: 160px;
+    opacity: 0.09;
+    mix-blend-mode: overlay;
+  }
+}
+
+/* Botão que se deixa prensar. */
+@utility prensa {
+  transform-origin: bottom;
+  transition: transform 0.35s var(--ease-prensa), background-color 0.25s, color 0.25s;
+  @media (hover: hover) {
+    &:hover { transform: scale(1.025, 0.92); }
+  }
+  &:active { transform: scale(1.05, 0.8); transition-duration: 0.08s; }
+}
+
+/* Sublinhado que engorda. */
+@utility risco {
+  background: linear-gradient(currentColor, currentColor) left bottom / 100% 2px no-repeat;
+  padding-bottom: 0.15em;
+  transition: background-size 0.35s var(--ease-prensa);
+  @media (hover: hover) {
+    &:hover { background-size: 100% 5px; }
+  }
+}
+
+.sombra-chapa { filter: drop-shadow(0 22px 18px rgb(22 22 22 / 0.28)); }
+
+@keyframes girar { to { rotate: 360deg; } }
+@keyframes esteira { to { background-position-x: -220px; } }
+@keyframes flutuar { 50% { translate: 0 -10px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Entrada da ficha de produto, com a mesma prensada dos títulos. */
+.ficha { transform-origin: bottom; }
+.ficha[open] { animation: ficha 0.45s var(--ease-prensa); }
+.ficha[open]::backdrop { animation: fundo 0.3s; }
+@keyframes ficha { from { opacity: 0; transform: translateY(60px) scale(0.98, 1.06); } }
+@keyframes fundo { from { opacity: 0; } }
+
+/* Barra de categorias rola de lado no celular, sem barra visível. */
+.sem-barra { scrollbar-width: none; }
+.sem-barra::-webkit-scrollbar { display: none; }
+
+/* A barra de categorias desce quando o cabeçalho está à vista. */
+body:has(header[data-recolhido="false"]) .barra-categorias { top: 4rem; }
