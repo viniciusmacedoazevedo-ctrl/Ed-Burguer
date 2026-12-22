@@ -33,7 +33,7 @@ export function CombosHome() {
           <Surgir key={c.id} de={i ? "direita" : "esquerda"} className={i ? "lg:col-span-7 lg:mt-24" : "lg:col-span-5"}>
             <article className="group">
               <div className={`pao-grande relative grid place-items-center overflow-hidden ${i ? "aspect-[5/4] bg-coral lg:aspect-[16/10]" : "aspect-[5/4] bg-gelo"}`}>
-                <Image src={`/images/destaques/${c.id}.webp`} alt={`${c.nome}: ${c.descricao}`} width={594} height={345} sizes="(min-width: 1024px) 55vw, 92vw" quality={85} className="sombra-chapa h-auto w-[86%] transition-transform duration-1000 ease-prensa group-hover:scale-105" />
+                <Image src={`/images/destaques/${c.id}.webp`} alt={`${c.nome}: ${c.descricao}`} width={1298} height={770} sizes="(min-width: 1024px) 55vw, 92vw" quality={85} className="sombra-chapa h-auto w-[86%] transition-transform duration-1000 ease-prensa group-hover:scale-105" />
               </div>
               <div className="mt-5 flex items-start justify-between gap-4">
                 <div>

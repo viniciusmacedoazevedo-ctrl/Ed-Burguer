@@ -77,7 +77,7 @@ function Bacon({ p }: { p: Produto }) {
       <div className="relative my-auto">
         <TituloPrensado as="h3" texto={p.nome} className="text-center text-[25vw] leading-[0.84]! text-tinta lg:text-[15.4vw]" />
         <motion.div style={{ y, rotate }} className="relative mx-auto -mt-[14vw] w-[min(92vw,48svh)] sm:w-[min(80vw,56svh)] lg:-mt-[8.5vw] lg:w-[min(47vw,74svh)]">
-          <Image src="/images/destaques/ed-bacon.webp" alt={`${p.nome}: ${p.descricao}`} width={457} height={329} sizes="(min-width: 1024px) 47vw, 90vw" quality={85} className="sombra-chapa h-auto w-full transition-transform duration-[1.2s] ease-prensa group-hover:scale-[1.04]" />
+          <Image src="/images/destaques/ed-bacon.webp" alt={`${p.nome}: ${p.descricao}`} width={1003} height={725} sizes="(min-width: 1024px) 47vw, 90vw" quality={85} className="sombra-chapa h-auto w-full transition-transform duration-[1.2s] ease-prensa group-hover:scale-[1.04]" />
         </motion.div>
       </div>
       <div className="margem z-10 grid items-end gap-5 pb-8 lg:absolute lg:inset-x-0 lg:bottom-0 lg:grid-cols-[1fr_auto] lg:pb-12">

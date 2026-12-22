@@ -77,7 +77,7 @@ function Sertanejo() {
           <Image src="/marca/sol.svg" alt="" fill unoptimized />
         </motion.div>
         <motion.div style={{ y }} className="relative w-[84%] py-[16%]">
-          <Image src="/images/destaques/ed-sertanejo.webp" alt={`${sertanejo.nome}: ${sertanejo.descricao}`} width={584} height={441} sizes="(min-width: 1024px) 50vw, 84vw" quality={85} className="sombra-chapa h-auto w-full" />
+          <Image src="/images/destaques/ed-sertanejo.webp" alt={`${sertanejo.nome}: ${sertanejo.descricao}`} width={1285} height={966} sizes="(min-width: 1024px) 50vw, 84vw" quality={85} className="sombra-chapa h-auto w-full" />
         </motion.div>
       </div>
       <div>

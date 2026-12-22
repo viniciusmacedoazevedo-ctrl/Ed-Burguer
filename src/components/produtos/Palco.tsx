@@ -10,9 +10,9 @@ import { destaques } from "@/data/cardapio";
 
 /** Cada burger traz o seu ambiente: fundo, tinta do nome e tamanho da foto. */
 const cenas: Record<string, { fundo: string; texto: string; nome: string; largura: number; altura: number; botao: "tinta" | "coral" | "claro" }> = {
-  "ed-salada": { fundo: "#e9e9ee", texto: "#161616", nome: "#d9643f", largura: 1178, altura: 823, botao: "tinta" },
-  "ed-bacon": { fundo: "#d9643f", texto: "#161616", nome: "#161616", largura: 1200, altura: 864, botao: "tinta" },
-  "ed-camarao": { fundo: "#161616", texto: "#ffffff", nome: "#d9643f", largura: 1001, altura: 619, botao: "coral" },
+  "ed-salada": { fundo: "#e9e9ee", texto: "#161616", nome: "#d9643f", largura: 1140, altura: 796, botao: "tinta" },
+  "ed-bacon": { fundo: "#d9643f", texto: "#161616", nome: "#161616", largura: 1003, altura: 725, botao: "tinta" },
+  "ed-camarao": { fundo: "#161616", texto: "#ffffff", nome: "#d9643f", largura: 963, altura: 598, botao: "coral" },
 };
 
 const mola = { type: "spring", stiffness: 210, damping: 21 } as const;
@@ -57,6 +57,13 @@ export function Palco() {
       }}
     >
       <h1 className="sr-only">Destaques: ED Salada, ED Bacon e ED Camarão</h1>
+
+      {/* As outras fotos já chegam prontas para a troca. */}
+      <div aria-hidden className="absolute size-0 overflow-hidden">
+        {destaques.map((d) => (
+          <Image key={d.id} src={`/images/destaques/${d.id}.webp`} alt="" width={cenas[d.id].largura} height={cenas[d.id].altura} quality={85} loading="eager" sizes="(min-width: 1024px) 43vw, 88vw" />
+        ))}
+      </div>
 
       {/* O fundo novo cresce a partir da chapa, por baixo do burger. */}
       <AnimatePresence initial={false}>

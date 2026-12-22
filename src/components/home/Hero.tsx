@@ -63,7 +63,7 @@ export function Hero() {
         <motion.div style={{ y, rotate: giro, scale: escala }} className="relative z-10 mx-auto -mb-[4.4vw] w-[min(88vw,52svh)] will-change-transform lg:-mb-[5.2vw] lg:w-[min(46vw,calc((100svh-6rem-9.5vw)*1.43))]">
           <Image
             src="/images/destaques/ed-salada.webp" alt="ED Salada: pão brioche, molho, cebola roxa, alface, tomate, queijo cheddar e blend de 150g"
-            width={1178} height={823} preload quality={85} sizes="(min-width: 1024px) 46vw, 94vw"
+            width={1140} height={796} preload quality={85} sizes="(min-width: 1024px) 46vw, 94vw"
             className="h-auto w-full drop-shadow-[0_14px_14px_rgb(0_0_0/0.45)]"
           />
         </motion.div>
