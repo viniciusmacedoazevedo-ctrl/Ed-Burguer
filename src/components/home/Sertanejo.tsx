@@ -10,7 +10,7 @@ const p = burgers.find((b) => b.id === "ed-sertanejo")!;
 /** O lado potiguar: carne de sol e queijo coalho sob o sol de xilogravura. */
 export function Sertanejo() {
   return (
-    <section className="relative overflow-clip bg-[#f49a22] text-tinta lg:min-h-svh">
+    <section id="sobre" className="relative overflow-clip bg-[#f49a22] text-tinta lg:min-h-svh">
       <div className="relative aspect-[4/5] w-full lg:absolute lg:inset-0 lg:aspect-auto">
         <Image src="/images/campanha/sertanejo-p.webp" alt={`${p.nome}: ${p.descricao}`} fill sizes="100vw" quality={85} className="object-cover object-top lg:hidden" />
         <Image src="/images/campanha/sertanejo-l.webp" alt={`${p.nome}: ${p.descricao}`} fill sizes="100vw" quality={85} className="object-cover object-[70%_60%] max-lg:hidden" />

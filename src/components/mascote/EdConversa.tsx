@@ -101,7 +101,8 @@ export function EdConversa() {
       const x = window.innerWidth, y = window.innerHeight;
       const pontos = x < 640 ? [[30, 30], [70, 30], [110, 40], [30, 80], [70, 90], [110, 90], [60, 130]] : [[40, 40], [100, 40], [170, 50], [40, 110], [110, 120], [175, 110], [60, 190], [130, 190]];
       const ocupado = pontos.some(([dx, dy]) => document.elementsFromPoint(x - dx, y - dy).some((el) => !el.closest("[data-ed-widget]") && el.closest("a, button, [role=tab], input, li, p, h2, h3")));
-      setEncolhido(ocupado);
+      // Se já há um Ed grande em cena, o voador fica de lado.
+      setEncolhido(ocupado || !!document.elementFromPoint(x / 2, y / 2)?.closest("[data-ed-sem]"));
     };
     let base = window.scrollY;
     const aoRolar = () => {
@@ -252,7 +253,7 @@ export function EdConversa() {
       </AnimatePresence>
 
       {!aberto && (
-        <motion.div animate={{ x: encolhido && !dica ? "26%" : 0, y: encolhido && !dica ? "26%" : 0, scale: encolhido && !dica ? 0.55 : 1 }} transition={{ type: "spring", stiffness: 260, damping: 24 }} className="flex origin-bottom-right items-end gap-1">
+        <motion.div animate={{ x: encolhido && !dica ? "23%" : 0, y: encolhido && !dica ? "23%" : 0, scale: encolhido && !dica ? 0.55 : 1 }} transition={{ type: "spring", stiffness: 260, damping: 24 }} className="flex origin-bottom-right items-end gap-1">
           <div aria-live="polite">
             <AnimatePresence>
               {dica && (

@@ -34,7 +34,6 @@ export function ItemBurger({ p, aoAbrir }: Props) {
           {p.selo && <Selo>{p.selo}</Selo>}
         </div>
         {p.chamada && <p className="mt-2 font-semibold text-brasa">{p.chamada}</p>}
-        <p className="mt-2 max-w-[34rem] text-cinza">{p.descricao}</p>
         <div className="mt-auto flex items-center justify-between gap-4 pt-4">
           <VerFicha p={p} aoAbrir={aoAbrir} />
           <BotaoPedir tom="tinta" sobre={p.nome}>PEDIR</BotaoPedir>

@@ -159,7 +159,7 @@ export function Trio() {
 
   return (
     <>
-      <div id="favoritos" className="margem scroll-mt-0 bg-tinta py-14 text-white lg:py-20">
+      <div id="favoritos" className="margem scroll-mt-0 bg-cheddar pb-12 pt-28 text-tinta lg:pb-16 lg:pt-44">
         <TituloPrensado texto="Seu próximo favorito está aqui." className="text-center text-[clamp(2.1rem,9vw,3.4rem)] lg:text-[clamp(3rem,5.2vw,6rem)]" />
       </div>
       <section

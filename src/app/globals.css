@@ -120,6 +120,12 @@
 @keyframes girar { to { rotate: 360deg; } }
 @keyframes esteira { to { background-position-x: -220px; } }
 @keyframes flutuar { 50% { translate: 0 -10px; } }
+@keyframes faixa { to { transform: translateX(-25%); } }
+@keyframes gota { 50% { transform: scaleY(1.22); } }
+.gota { transform-origin: 50% 0; animation: gota 6s ease-in-out infinite; }
+
+/* Letra branca contornada, par da letra cheia. */
+.vazado { color: #fff; -webkit-text-stroke: 0.13em var(--color-tinta); paint-order: stroke fill; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -149,7 +155,7 @@ body:has(header[data-recolhido="false"]) .barra-categorias { top: 4rem; }
  * mas nunca a ponto de empurrar o nome para fora da tela.
  */
 .hero { --u: min(1vw, 0.5svh); }
-@media (min-width: 1024px) { .hero { --u: min(1vw, 1.62svh); } }
+@media (min-width: 1024px) { .hero { --u: min(1vw, 1.72svh); } }
 
 /* O Ed apontou para cá. */
 .ed-mira { animation: mira 0.9s var(--ease-prensa) 2; }
