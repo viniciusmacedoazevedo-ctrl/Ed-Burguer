@@ -20,6 +20,8 @@ type Cena = {
   nome: string;
   frase: string;
   botao: "tinta" | "coral" | "claro";
+  /** Nome do recorte em images/destaques, quando não é o id. */
+  foto?: string;
   medida: [number, number];
   /** Onde cada ingrediente está na foto, em fração da largura e da altura. */
   pontos: [number, number][];
@@ -35,8 +37,8 @@ const cenas: Record<string, Cena> = {
     pontos: [[0.5, 0.14], [0.5, 0.69], [0.47, 0.53], [0.46, 0.46], [0.8, 0.49], [0.68, 0.36]],
   },
   "ed-camarao": {
-    arquivo: "camarao", chao: "#0b1a19", claro: false, nome: "#f3dcae", frase: "O mar subiu na chapa.", botao: "claro", medida: [963, 598],
-    pontos: [[0.65, 0.84], [0.66, 0.6], [0.17, 0.5], [0.7, 0.36], [0.5, 0.25], [0.665, 0.43], [0.36, 0.24]],
+    arquivo: "camarao", foto: "ed-camarao-aberto", chao: "#0b1a19", claro: false, nome: "#f3dcae", frase: "O mar subiu na chapa.", botao: "claro", medida: [1170, 615],
+    pontos: [[0.535, 0.844], [0.543, 0.611], [0.14, 0.514], [0.576, 0.378], [0.412, 0.271], [0.547, 0.446], [0.296, 0.261]],
   },
 };
 
@@ -212,7 +214,7 @@ export function Trio() {
                   style={{ left: `${c.x * 100}%`, top: `${c.y * 100}%`, width: `${c.w * 100}%` }}
                 >
                   <Image
-                    src={`/images/destaques/${d.id}.webp`} alt={ativo ? `${d.nome}: ${d.descricao}` : ""} width={w} height={h} quality={85} loading="eager" draggable={false}
+                    src={`/images/destaques/${cenas[d.id].foto ?? d.id}.webp`} alt={ativo ? `${d.nome}: ${d.descricao}` : ""} width={w} height={h} quality={85} loading="eager" draggable={false}
                     sizes="(min-width: 1024px) 45vw, 82vw" className="h-auto w-full select-none"
                   />
                   {ativo && retrato && !reduzido && (

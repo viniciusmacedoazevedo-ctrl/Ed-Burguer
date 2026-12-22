@@ -1,38 +1,21 @@
 import { Bike } from "lucide-react";
-import Image from "next/image";
-import { Botao, BotaoPedir } from "@/components/ui/Botao";
-import { Preco } from "@/components/ui/Preco";
-import { Surgir } from "@/components/ui/Surgir";
+import { Dividir } from "@/components/produtos/Dividir";
+import { Botao } from "@/components/ui/Botao";
 import { TituloPrensado } from "@/components/ui/TituloPrensado";
 import { combosDividir } from "@/data/cardapio";
 
-const [, amigos] = combosDividir;
-
-/** Uma cena só: a mesa do Combo Amigos. Os outros combos moram em /combos. */
+/** Só o par: Casal e Amigos. Os outros combos moram em /combos. */
 export function CombosHome() {
   return (
-    <section data-ed="pedir" className="relative overflow-clip bg-[#0c0808] text-white">
-      <div className="relative pb-16 lg:min-h-svh lg:pb-0">
-        <div className="relative aspect-[4/5] w-full origin-[60%_60%] lg:absolute lg:inset-0 lg:aspect-auto">
-          <Image src="/images/campanha/amigos-p.webp" alt={`${amigos.nome}: ${amigos.descricao}`} fill sizes="100vw" quality={85} className="object-cover object-[50%_28%] lg:hidden" />
-          <Image src="/images/campanha/amigos-l.webp" alt={`${amigos.nome}: ${amigos.descricao}`} fill sizes="100vw" quality={85} className="object-cover object-[80%_60%] max-lg:hidden" />
-          <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-[#0c0808] to-transparent" />
+    <section data-ed="pedir" aria-labelledby="titulo-combos" className="margem relative overflow-clip bg-cheddar py-20 text-tinta lg:py-28">
+      <div className="mx-auto max-w-[100rem]">
+        <div className="mb-9 flex flex-wrap items-end justify-between gap-x-12 gap-y-4 lg:mb-14">
+          <div id="titulo-combos"><TituloPrensado texto="Fome dividida, conta também." className="max-w-[9em] text-[10.4vw] leading-[0.96]! lg:text-[5.2vw]" /></div>
+          <p className="flex items-center gap-2 text-lg font-semibold lg:pb-1"><Bike className="size-6" aria-hidden /> Só no delivery.</p>
         </div>
-        <div className="margem relative z-10 -mt-14 lg:mt-0 lg:flex lg:min-h-svh lg:w-[56%] lg:flex-col lg:justify-center">
-          <TituloPrensado texto="Fome dividida, conta também." className="text-[11.4vw] leading-[0.98]! lg:text-[6.1vw]" />
-          <Surgir className="mt-6 lg:mt-9">
-            <h3 className="text-xl font-bold lg:text-2xl">{amigos.nome}</h3>
-            <p className="mt-1 max-w-md text-lg leading-snug text-white/85">{amigos.chamada}</p>
-            <div className="mt-5 flex flex-wrap items-end gap-x-7 gap-y-4">
-              <Preco valor={amigos.preco} aPartirDe className="gap-1.5 text-[3rem] lg:text-[4.2rem]" />
-              <BotaoPedir item={amigos.id} tamanho="g" sobre={amigos.nome}>PEDIR {amigos.nome.toUpperCase()}</BotaoPedir>
-            </div>
-            <Botao href="/combos" tom="vazado" className="mt-4">VER TODOS OS COMBOS</Botao>
-            <p className="mt-5 flex items-center gap-2 font-semibold text-cheddar"><Bike className="size-5" aria-hidden /> Combo Amigos sai só no delivery.</p>
-          </Surgir>
-        </div>
+        <Dividir produtos={combosDividir} />
+        <div className="mt-14 flex justify-center lg:mt-16"><Botao href="/combos" tom="vazado" tamanho="g" className="max-sm:w-full">VER TODOS OS COMBOS</Botao></div>
       </div>
-
     </section>
   );
 }

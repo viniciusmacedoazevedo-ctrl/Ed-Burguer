@@ -75,7 +75,7 @@ export const burgers: Produto[] = [
     id: "ed-camarao", nome: "ED Camarão",
     descricao: "Pão brioche, blend de 150g, queijo mussarela, requeijão cremoso, camarão, alho frito e cebolinha.",
     ingredientes: ["Pão brioche", "Blend de 150g", "Queijo mussarela", "Requeijão cremoso", "Camarão", "Alho frito", "Cebolinha"],
-    peso: "150g", preco: 45, selo: "Edição especial", imagem: img("ed-camarao"),
+    peso: "150g", preco: 45, selo: "Edição especial", imagem: img("ed-camarao-aberto"),
   },
   {
     id: "edzinho", nome: "Edzinho",

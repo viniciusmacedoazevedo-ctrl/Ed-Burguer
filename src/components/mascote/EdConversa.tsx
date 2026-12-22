@@ -60,7 +60,7 @@ export function EdConversa() {
       const colunas = w < 1024 ? [w * 0.3, w * 0.55] : [w - 140, w - 210, w - 290, w - 370];
       const ocupado = colunas.some((x) => [70, 105, 140, 175].some((y) => document.elementsFromPoint(x, h - y).some((el) => !el.closest("[data-ed-widget]") && el.closest("a, button, h1, h2, h3, li, .titulo"))));
       if (ocupado) {
-        if (tentativa < 8) setTimeout(() => soltarDica(chave, d, tentativa + 1), 700);
+        if (tentativa < 2) setTimeout(() => soltarDica(chave, d, tentativa + 1), 700);
         return;
       }
     }

@@ -44,10 +44,12 @@ O mapa usa dados do OpenStreetMap servidos pelo OpenFreeMap, sem chave nem cadas
 
 ## Fotos
 
-Os burgers são as fotos reais do cardápio (700 x 700 px), recortadas, ampliadas e retocadas em luz e cor. Os cenários foram modelados e renderizados em 3D, e o burger real entra por cima; nenhum ingrediente foi acrescentado.
+Os burgers são as fotos reais do cardápio (700 x 700 px), recortadas, ampliadas e retocadas em luz e cor. Os cenários foram modelados e renderizados em 3D, e o burger real entra por cima; nenhum ingrediente foi acrescentado. No ED Camarão, a tampa do pão encostada ao lado vem da foto de outro burger da casa, porque na foto original ela aparece cortada.
+
+Ao trocar uma foto, prefira um nome de arquivo novo: o Next.js e o navegador guardam a antiga em cache.
 
 - `public/images/campanha`: cenas prontas, em versão larga (`-l`) e de celular (`-p`). Nas do trio, o burger é uma camada à parte, posicionada por `src/data/cenas.json`.
 - `public/images/destaques`: recortes grandes, com fundo transparente.
 - `public/images/produtos`: recortes e fotos do cardápio.
 
-Para trocar uma foto, substitua o arquivo mantendo o nome.
+Depois de adicionar o arquivo, atualize o nome em `src/data/cardapio.ts` ou no componente que o usa.
