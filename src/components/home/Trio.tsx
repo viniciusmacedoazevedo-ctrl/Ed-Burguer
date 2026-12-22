@@ -252,7 +252,7 @@ export function Trio() {
         </div>
 
         {/* Ficha do selecionado */}
-        <div id="painel-burger" role="tabpanel" aria-labelledby={`aba-${p.id}`} className="margem relative order-2 grid grid-cols-[minmax(0,1fr)] gap-6 pb-12 pt-4 lg:pointer-events-none lg:order-1 lg:flex-1 lg:grid-cols-[minmax(0,14.5rem)_minmax(0,16rem)] xl:grid-cols-[minmax(0,19.5rem)_minmax(0,16rem)] lg:content-end lg:items-end lg:justify-between lg:pb-10 baixa:pb-7! [&>*]:pointer-events-auto">
+        <div id="painel-burger" role="tabpanel" aria-labelledby={`aba-${p.id}`} className="margem relative order-2 grid grid-cols-[minmax(0,1fr)] gap-6 pb-20 pt-4 lg:pointer-events-none lg:order-1 lg:flex-1 lg:grid-cols-[minmax(0,14.5rem)_minmax(0,16rem)] xl:grid-cols-[minmax(0,19.5rem)_minmax(0,16rem)] lg:content-end lg:items-end lg:justify-between lg:pb-10 baixa:pb-7! [&>*]:pointer-events-auto">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div key={p.id} initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0, transition: { duration: 0.6, delay: 0.45, ease: suave } }} exit={{ opacity: 0, transition: { duration: 0.12 } }}>
               {p.selo && <p className="mb-3 w-fit -rotate-2 baixa:mb-2 rounded-md bg-cheddar px-3 py-1 font-bold text-tinta">{p.selo}</p>}
@@ -260,7 +260,7 @@ export function Trio() {
               <p className="mt-3 text-[1.04rem] font-medium leading-snug sr-only">{p.descricao}</p>
               <div className="mt-5 flex flex-wrap items-end justify-between gap-x-5 gap-y-4 lg:block baixa:mt-3!">
                 <Preco valor={p.preco} className="text-[2.7rem] lg:text-[4.2rem] baixa:text-[3rem]!" />
-                <BotaoPedir tom={cena.botao} tamanho="g" className="max-lg:grow lg:mt-5 baixa:mt-3!" sobre={p.nome}>PEDIR {p.nome.toUpperCase()}</BotaoPedir>
+                <BotaoPedir item={p.id} tom={cena.botao} tamanho="g" className="max-lg:grow lg:mt-5 baixa:mt-3!" sobre={p.nome}>PEDIR {p.nome.toUpperCase()}</BotaoPedir>
               </div>
             </motion.div>
           </AnimatePresence>

@@ -1,7 +1,7 @@
 "use client";
 
 import { animate, motion, useMotionValue, useTransform, type MotionValue } from "motion/react";
-import { ArrowUpRight, Clock, MapPin } from "lucide-react";
+import { Clock, MapPin } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { MascoteViva } from "@/components/mascote/Rosto";
@@ -86,24 +86,16 @@ export function Hero() {
           </div>
         </motion.div>
 
-        {/* Burger e selo giratório */}
+        {/* Burger */}
         <motion.div
           initial={reduzido ? false : { x: "60%", rotate: 24, opacity: 0 }} animate={{ x: 0, rotate: 5, opacity: 1 }} transition={{ type: "spring", stiffness: 110, damping: 13, delay: 0.75 }}
           className="absolute left-1/2 top-[calc(5rem+var(--u)*86)] z-10 -ml-[calc(var(--u)*36)] w-[calc(var(--u)*72)] lg:left-auto lg:right-0 lg:top-[calc(var(--u)*13)] lg:ml-0 lg:w-[calc(var(--u)*35)]"
         >
           <Image
-            src="/images/destaques/ed-salada.webp" alt="ED Salada: pão brioche, molho, cebola roxa, alface, tomate, queijo cheddar e blend de 150g"
-            width={1140} height={796} preload quality={85} sizes="(min-width: 1024px) 36vw, 74vw" className="h-auto w-full animate-[flutuar_5s_ease-in-out_infinite] drop-shadow-[0_1.1rem_1rem_rgb(50_12_4/0.45)]"
+            src="/images/produtos/ed-cheddar.webp" alt="ED Cheddar"
+            width={800} height={545} preload quality={85} sizes="(min-width: 1024px) 36vw, 74vw" className="h-auto w-full animate-[flutuar_5s_ease-in-out_infinite] drop-shadow-[0_1.1rem_1rem_rgb(50_12_4/0.45)]"
           />
         </motion.div>
-        <motion.a
-          {...entra(1.2)} href={site.pedidos} target="_blank" rel="noopener noreferrer"
-          className="group absolute right-[4%] top-[calc(var(--u)*34)] z-20 hidden aspect-square w-[calc(var(--u)*10)] place-items-center rounded-full border-4 border-tinta bg-cheddar lg:grid"
-        >
-          <span className="sr-only">PEÇA AGORA (abre em nova aba)</span>
-          <AnelTexto texto="PEÇA AGORA ✦ PEÇA AGORA ✦ " tamanho={48} raio={138} className="absolute inset-0 animate-[girar_14s_linear_infinite]" />
-          <ArrowUpRight aria-hidden className="size-[34%] transition-transform duration-300 group-hover:scale-125" strokeWidth={3} />
-        </motion.a>
 
         <motion.div {...entra(1.1)} className="mt-6 flex flex-wrap justify-center gap-x-9 gap-y-2 font-bold lg:mt-[calc(var(--u)*2.6)] lg:text-lg">
           {horario && <span className="flex items-center gap-2"><Clock aria-hidden className="size-5" /> {horario.texto}</span>}

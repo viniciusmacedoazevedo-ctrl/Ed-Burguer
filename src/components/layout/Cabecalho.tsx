@@ -100,7 +100,7 @@ export function Cabecalho() {
           >
             <IconeInstagram className="size-7" />
           </a>
-          <BotaoPedir tamanho="p" tom={aberto || naAbertura ? "tinta" : "coral"} />
+          <BotaoPedir tamanho="p" tom={aberto || naAbertura ? "tinta" : solto ? "coral" : "claro"} />
         </div>
       </div>
 

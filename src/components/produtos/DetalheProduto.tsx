@@ -43,7 +43,7 @@ export function DetalheProduto({ produto, aoFechar }: { produto: Produto; aoFech
           {produto.soDelivery && <p className="mt-2 font-semibold text-brasa">Disponível só no delivery.</p>}
           <div className="mt-auto flex flex-wrap items-end justify-between gap-4 pt-7">
             <Preco valor={produto.preco} aPartirDe={produto.aPartirDe} className="gap-1 text-[2.3rem]" />
-            <BotaoPedir tamanho="g" sobre={produto.nome}>PEDIR</BotaoPedir>
+            <BotaoPedir item={produto.id} tamanho="g" sobre={produto.nome}>PEDIR</BotaoPedir>
           </div>
         </div>
       </div>

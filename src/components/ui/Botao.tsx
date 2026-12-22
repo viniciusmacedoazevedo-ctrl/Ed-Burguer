@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site } from "@/data/site";
+import { linkDoPedido } from "@/data/cardapio";
 
 const tons = {
   coral: "bg-coral text-tinta hover:bg-cheddar",
@@ -41,6 +41,6 @@ export function Botao({ href, children, tom = "coral", tamanho = "m", className 
 }
 
 /** Todo pedido sai por aqui, sempre para a plataforma oficial. */
-export function BotaoPedir({ children = "PEÇA AGORA", ...props }: Omit<Props, "href" | "children"> & { children?: React.ReactNode }) {
-  return <Botao href={site.pedidos} {...props}>{children}</Botao>;
+export function BotaoPedir({ children = "PEÇA AGORA", item, ...props }: Omit<Props, "href" | "children"> & { /** id do produto: abre direto nele. */ item?: string; children?: React.ReactNode }) {
+  return <Botao href={linkDoPedido(item)} {...props}>{children}</Botao>;
 }

@@ -24,6 +24,7 @@ export const site = {
   },
   mapa: {
     rota: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`Ed Burger, ${enderecoCompleto}`)}`,
+    avaliacoes: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Ed Burger, ${enderecoCompleto}`)}`,
     /** Coordenada cadastrada na plataforma oficial de pedidos: [longitude, latitude]. */
     ponto: [-35.20246, -5.789223] as [number, number],
     incorporado: `https://www.google.com/maps?q=${encodeURIComponent(enderecoCompleto)}&z=17&hl=pt-BR&output=embed`,
@@ -65,7 +66,7 @@ export const navegacao = [
   { rotulo: "Cardápio", href: "/cardapio" },
   { rotulo: "Destaques", href: "/#favoritos" },
   { rotulo: "Combos", href: "/combos" },
-  { rotulo: "Sobre", href: "/#sobre" },
+  { rotulo: "Avaliações", href: "/#avaliacoes" },
   { rotulo: "Localização", href: "/#localizacao" },
 ] as const;
 

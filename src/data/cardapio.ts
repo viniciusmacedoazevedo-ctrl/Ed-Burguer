@@ -1,5 +1,7 @@
 /** Cardápio oficial. Nomes, descrições e preços transcritos do material da marca. */
 
+import { site } from "./site";
+
 export type Selo = "Mais pedido" | "Recomendado" | "Campeão de vendas" | "Edição especial";
 
 export type Produto = {
@@ -194,3 +196,20 @@ export const categorias: Categoria[] = [
 export const destaques = burgers.slice(0, 3);
 
 export const precoBR = (v: number) => v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+/**
+ * Código de cada item na plataforma de pedidos: o botão abre direto nele.
+ * Se um item for recadastrado lá, o código muda: abra o produto na plataforma e
+ * copie o número de "?id=". Sem código aqui, o botão leva à página geral.
+ */
+const codigos: Record<string, number> = {
+  "smash-pcq": 1512677, "smash-acebolado": 1512712, "smash-classico": 1512736, "smash-bacon": 1512721,
+  "ed-salada": 2685888, "ed-bacon": 2685891, "ed-camarao": 5474040, "edzinho": 2685885, "ed-crispy": 2685894, "ed-cheddar": 2685904, "ed-sertanejo": 2685906,
+  "combo-smash-pcq": 2226554, "combo-smash-acebolado": 2226557, "combo-smash-classico": 2226559, "combo-smash-bacon": 2226565,
+  "combo-edzinho": 1948910, "combo-ed-salada": 1948897, "combo-ed-bacon": 1948722, "combo-ed-crispy": 1949334, "combo-ed-cheddar": 1948942, "combo-ed-sertanejo": 1948370,
+  "combo-casal": 3734301, "combo-amigos": 3740607,
+  "batata-tradicional": 1512885, "batata-cheddar-bacon": 1512888, "almofada-gouda": 1512899, "molho-ed": 5840779,
+  "coca-cola": 5355615, "coca-cola-zero": 5355617, "sprite": 5355621, "sprite-zero": 5355640, "fanta-uva": 5355619, "fanta-laranja": 5355630, "agua-sem-gas": 1512923, "agua-com-gas": 1512925,
+};
+
+export const linkDoPedido = (item?: string) => (item && codigos[item] ? `${site.pedidos}?id=${codigos[item]}#produto` : site.pedidos);

@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { ChefEd } from "@/components/mascote/ChefEd";
+import { Topo } from "@/components/layout/Topo";
 import { Cardapio } from "@/components/produtos/Cardapio";
-import { Surgir } from "@/components/ui/Surgir";
-import { TituloPrensado } from "@/components/ui/TituloPrensado";
 
 export const metadata: Metadata = {
   title: "Cardápio completo",
@@ -13,18 +11,7 @@ export const metadata: Metadata = {
 export default function PaginaCardapio() {
   return (
     <>
-      <section className="grao relative overflow-clip bg-tinta text-white">
-        <div className="margem mx-auto grid grid-cols-[1fr_auto] items-end gap-4 pt-28 lg:pt-36">
-          <div className="pb-10 lg:pb-20">
-            <TituloPrensado as="h1" texto="Cardápio" className="text-[clamp(2.7rem,12.6vw,5rem)] lg:text-[clamp(6rem,12.5vw,14rem)]" />
-          </div>
-          <Surgir de="direita" className="-mr-3 w-28 self-end sm:w-44 lg:mr-0 lg:w-72">
-            <div className="rounded-t-full bg-coral pt-3 lg:pt-6">
-              <ChefEd pose="acena" titulo="Chef Ed dando as boas-vindas ao cardápio" className="block w-full" />
-            </div>
-          </Surgir>
-        </div>
-      </section>
+      <Topo titulo="Cardápio" pose="acena" descricaoEd="Chef Ed dando as boas-vindas ao cardápio" />
       <Cardapio />
     </>
   );

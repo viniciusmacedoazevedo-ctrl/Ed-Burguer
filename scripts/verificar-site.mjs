@@ -5,7 +5,7 @@
 const base = process.argv[2] ?? "http://localhost:3000";
 const PEDIDOS = "https://edburger.com.br/edburger";
 const rotas = ["/", "/cardapio", "/combos"];
-const externosPermitidos = [PEDIDOS, "https://www.instagram.com/edburgerof/", "https://wa.me/5584996526189", "https://www.google.com/maps/dir/"];
+const externosPermitidos = [PEDIDOS, "https://www.instagram.com/edburgerof/", "https://wa.me/5584996526189", "https://www.google.com/maps/dir/", "https://www.google.com/maps/search/"];
 
 /** Tabela de preços do briefing, escrita à parte dos dados do site de propósito. */
 const precos = {
@@ -40,7 +40,7 @@ for (const [rota, html] of Object.entries(paginas)) {
     const texto = limpar(dentro);
     if (/^(PEÇA AGORA|PEDIR)/.test(texto)) {
       pedidos++;
-      checar(href === PEDIDOS, `${rota}: "${texto}" aponta para ${href}`);
+      checar(href === PEDIDOS || /^\?id=\d+#produto$/.test(href.slice(PEDIDOS.length)) && href.startsWith(PEDIDOS), `${rota}: "${texto}" aponta para ${href}`);
       checar(/target="_blank"/.test(atributos) && /noopener/.test(atributos), `${rota}: "${texto}" sem target/rel`);
     }
     if (href.startsWith("http")) checar(externosPermitidos.some((e) => href.startsWith(e)), `${rota}: link externo inesperado ${href}`);

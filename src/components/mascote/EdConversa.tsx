@@ -6,20 +6,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { destaques, precoBR } from "@/data/cardapio";
+import { destaques, linkDoPedido, precoBR } from "@/data/cardapio";
 import { site } from "@/data/site";
-import { avisarBurger, ouvirBurger } from "@/lib/ed";
+import { avisarBurger } from "@/lib/ed";
 import { ChefEd, type Pose } from "./ChefEd";
 import { EdVoador } from "./EdVoador";
 import type { Humor } from "./Rosto";
 
-/** Falas curtas que aparecem nos trechos marcados com data-ed, uma vez cada. */
+/** O Ed puxa conversa duas vezes no máximo: na chegada e quando a pessoa já viu a comida. Trechos marcados com data-ed. */
 const dicas = {
   oi: { texto: "E aí! Já conhece a ED BURGER?", acao: "Me apresenta" },
-  favoritos: { texto: "Tá com fome? Tenho umas recomendações pra você!", acao: "Quais?" },
-  combos: { texto: "Não deixa de conferir nossos combos!", acao: "Ver combos", href: "/combos" },
-  local: { texto: "É aqui que a chapa esquenta. Vem!" },
-  escolha: { texto: "Já escolheu o seu favorito?", acao: "Me ajuda" },
   pedir: { texto: "Bora pedir?", acao: "Bora!", href: site.pedidos },
 } as const;
 type Dica = { texto: string; acao?: string; href?: string };
@@ -56,15 +52,15 @@ export function EdConversa() {
   const relogio = useRef<ReturnType<typeof setTimeout>>(undefined);
   abertoRef.current = aberto;
 
-  const soltarDica = useCallback((chave: string, d: Dica, repete = false, tentativa = 0) => {
-    if (abertoRef.current || (!repete && ditas.current.has(chave))) return;
+  const soltarDica = useCallback((chave: string, d: Dica, tentativa = 0) => {
+    if (abertoRef.current || ditas.current.has(chave)) return;
     // O balão espera um espaço livre: nunca nasce em cima de um botão ou título.
     {
       const w = window.innerWidth, h = window.innerHeight;
       const colunas = w < 1024 ? [w * 0.3, w * 0.55] : [w - 140, w - 210, w - 290, w - 370];
       const ocupado = colunas.some((x) => [70, 105, 140, 175].some((y) => document.elementsFromPoint(x, h - y).some((el) => !el.closest("[data-ed-widget]") && el.closest("a, button, h1, h2, h3, li, .titulo"))));
       if (ocupado) {
-        if (tentativa < 8 && !repete) setTimeout(() => soltarDica(chave, d, repete, tentativa + 1), 700);
+        if (tentativa < 8) setTimeout(() => soltarDica(chave, d, tentativa + 1), 700);
         return;
       }
     }
@@ -72,7 +68,7 @@ export function EdConversa() {
     setDica(d);
     setHumor("feliz");
     clearTimeout(relogio.current);
-    relogio.current = setTimeout(() => { setDica(null); setHumor("normal"); }, repete && window.innerWidth < 1024 ? 2800 : 5200);
+    relogio.current = setTimeout(() => { setDica(null); setHumor("normal"); }, 5200);
   }, []);
 
   useEffect(() => {
@@ -80,18 +76,15 @@ export function EdConversa() {
     const oi = rota === "/" ? setTimeout(() => window.scrollY < 300 && soltarDica("oi", dicas.oi), 3800) : undefined;
     const olho = new IntersectionObserver((es) => {
       for (const e of es) {
-        const chave = (e.target as HTMLElement).dataset.ed as keyof typeof dicas;
-        if (!e.isIntersecting || !dicas[chave]) continue;
-        setPoseDaVez(({ favoritos: "aponta-esq", local: "aponta-esq", combos: "joia", pedir: "joia" } as Partial<Record<keyof typeof dicas, Pose>>)[chave] ?? "acena");
-        soltarDica(chave, dicas[chave]);
+        const chave = (e.target as HTMLElement).dataset.ed as string;
+        if (!e.isIntersecting) continue;
+        setPoseDaVez(({ favoritos: "aponta-esq", local: "aponta-esq", combos: "joia", pedir: "joia" } as Partial<Record<string, Pose>>)[chave] ?? "acena");
+        if (chave === "pedir") soltarDica(chave, dicas.pedir);
       }
     }, { rootMargin: "-40% 0px -40% 0px" });
     document.querySelectorAll("[data-ed]").forEach((el) => olho.observe(el));
     return () => { clearTimeout(oi); olho.disconnect(); };
   }, [rota, soltarDica]);
-
-  // Trocou de burger no palco? O Ed comenta.
-  useEffect(() => ouvirBurger((r) => { if (r.origem === "palco") soltarDica(r.burger, { texto: sobreBurger[r.burger] }, true); }), [soltarDica]);
 
   // Não atrapalha: se há botão ou link por baixo, o Ed se encolhe para o canto.
   useEffect(() => {
@@ -101,8 +94,7 @@ export function EdConversa() {
       const x = window.innerWidth, y = window.innerHeight;
       const pontos = x < 640 ? [[30, 30], [70, 30], [110, 40], [30, 80], [70, 90], [110, 90], [60, 130]] : [[40, 40], [100, 40], [170, 50], [40, 110], [110, 120], [175, 110], [60, 190], [130, 190]];
       const ocupado = pontos.some(([dx, dy]) => document.elementsFromPoint(x - dx, y - dy).some((el) => !el.closest("[data-ed-widget]") && el.closest("a, button, [role=tab], input, li, p, h2, h3")));
-      // Se já há um Ed grande em cena, o voador fica de lado.
-      setEncolhido(ocupado || !!document.elementFromPoint(x / 2, y / 2)?.closest("[data-ed-sem]"));
+      setEncolhido(ocupado);
     };
     let base = window.scrollY;
     const aoRolar = () => {
@@ -178,7 +170,7 @@ export function EdConversa() {
     burger: [
       { rotulo: "Ver de perto", acao: () => verBurger(qual) },
       { rotulo: `E o ${destaques[proximo].nome}?`, acao: () => { setQual(proximo); dizer(sobreBurger[destaques[proximo].id], { burger: proximo }); } },
-      { rotulo: "Quero esse!", href: site.pedidos },
+      { rotulo: "Quero esse!", href: linkDoPedido(destaques[qual].id) },
       { rotulo: "Voltar", vai: "inicio" },
     ],
     combos: [
@@ -241,7 +233,7 @@ export function EdConversa() {
             </div>
             <div className="flex shrink-0 flex-wrap gap-2 border-t-2 border-gelo p-4">
               {opcoes[etapa].map((o) => {
-                const classe = `prensa inline-flex min-h-11 items-center rounded-full px-4 text-[0.95rem] font-bold ${o.href === site.pedidos ? "bg-coral" : "bg-gelo hover:bg-cheddar"}`;
+                const classe = `prensa inline-flex min-h-11 items-center rounded-full px-4 text-[0.95rem] font-bold ${o.href?.startsWith(site.pedidos) ? "bg-coral" : "bg-gelo hover:bg-cheddar"}`;
                 if (!o.href) return <button key={o.rotulo} type="button" onClick={() => responder(o)} className={classe}>{o.rotulo}</button>;
                 return o.href.startsWith("http")
                   ? <a key={o.rotulo} href={o.href} target="_blank" rel="noopener noreferrer" className={classe}>{o.rotulo}<span className="sr-only"> (abre em nova aba)</span></a>
