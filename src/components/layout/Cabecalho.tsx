@@ -46,21 +46,23 @@ export function Cabecalho() {
   }, [aberto]);
 
   const escondido = recolhido && !aberto;
+  /** Na abertura a marca já ocupa a tela: o cabeçalho só a repete depois. */
+  const naAbertura = rota === "/" && !solto && !aberto;
 
   return (
     <header
       data-recolhido={escondido}
-      className={`fixed inset-x-0 top-0 z-50 text-white transition-transform duration-500 ease-prensa focus-within:translate-y-0 ${escondido ? "-translate-y-full" : ""}`}
+      className={`fixed inset-x-0 top-0 z-50 text-white transition-transform duration-500 ease-prensa focus-within:translate-y-0 ${naAbertura ? "text-tinta!" : ""} ${escondido ? "-translate-y-full" : ""}`}
     >
       <div className={`absolute inset-0 -z-10 origin-top bg-tinta transition-transform duration-500 ease-prensa ${solto && !aberto ? "" : "scale-y-0"}`} />
 
       <div className={`margem relative z-10 flex items-center justify-between gap-4 transition-[padding] duration-500 ease-prensa ${solto ? "py-2.5" : "py-3.5 lg:py-5"}`}>
-        <Link href="/" className="group flex items-center gap-2.5" aria-label="Ed Burger, página inicial">
+        <Link href="/" className="group flex items-center gap-2 sm:gap-3" aria-label="Ed Burger, página inicial">
           <Image
-            src="/marca/mascote.svg" alt="" width={138} height={149} unoptimized preload
-            className={`w-auto transition-all duration-500 ease-prensa group-hover:-rotate-6 ${solto ? "h-11" : "h-12 lg:h-16"}`}
+            src="/marca/mascote.svg" alt="" width={138} height={149} unoptimized
+            className={`w-auto transition-all duration-500 ease-prensa group-hover:-rotate-6 ${naAbertura ? "h-0 opacity-0" : solto ? "h-13 lg:h-16" : "h-14 lg:h-22"}`}
           />
-          <span className="titulo text-[1.05rem] leading-[0.9] max-[374px]:sr-only sm:text-xl">ED<br />BURGER</span>
+          <span className={`titulo text-[1.02rem] leading-[0.88]! transition-opacity duration-300 max-[374px]:sr-only sm:text-2xl lg:text-[1.75rem] ${naAbertura ? "opacity-0" : ""}`}>ED<br />BURGER</span>
         </Link>
 
         <nav aria-label="Principal" className="hidden lg:block">
@@ -71,7 +73,7 @@ export function Cabecalho() {
                 <li key={item.href}>
                   <Link href={item.href} aria-current={atual ? "page" : undefined} className="group relative block py-2">
                     {item.rotulo}
-                    <span className={`absolute inset-x-0 bottom-0.5 h-1 origin-left rounded-full bg-coral transition-transform duration-400 ease-prensa group-hover:scale-x-100 ${atual ? "" : "scale-x-0"}`} />
+                    <span className={`absolute inset-x-0 bottom-0.5 h-1 origin-left rounded-full transition-transform duration-400 ease-prensa group-hover:scale-x-100 ${naAbertura ? "bg-tinta" : "bg-coral"} ${atual ? "" : "scale-x-0"}`} />
                   </Link>
                 </li>
               );
@@ -83,11 +85,11 @@ export function Cabecalho() {
           <a
             href={site.instagram.url} target="_blank" rel="noopener noreferrer"
             aria-label={`Instagram ${site.instagram.usuario} (abre em nova aba)`}
-            className="grid size-11 place-items-center transition duration-300 hover:-rotate-8 hover:text-cheddar"
+            className="grid size-11 place-items-center transition duration-300 hover:-rotate-8"
           >
             <IconeInstagram className="size-7" />
           </a>
-          <BotaoPedir tamanho="p" tom={aberto ? "tinta" : "coral"} />
+          <BotaoPedir tamanho="p" tom={aberto || naAbertura ? "tinta" : "coral"} />
           <button
             ref={botaoMenu} type="button" onClick={() => setAberto((v) => !v)}
             aria-expanded={aberto} aria-controls="menu-movel" aria-label={aberto ? "Fechar menu" : "Abrir menu"}

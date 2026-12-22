@@ -2,7 +2,7 @@
 
 Vitrine e cardápio da Ed Burger, hamburgueria artesanal em Natal/RN. Os pedidos saem sempre para https://edburger.com.br/edburger; o site não tem carrinho nem pagamento.
 
-Next.js, React, TypeScript, Tailwind CSS, Motion (Framer Motion) e Lucide.
+Next.js, React, TypeScript, Tailwind CSS, Motion (Framer Motion), MapLibre e Lucide.
 
 ## Rodar
 
@@ -27,10 +27,23 @@ Com o site no ar em `localhost:3000`, `npm run test:site` confere links, âncora
 | Preços, descrições, produtos | `src/data/cardapio.ts` |
 | Contatos, endereço, horário, links | `src/data/site.ts` |
 | Cores, fontes, formas | `src/app/globals.css` |
-| Falas do Chef Ed | `src/components/mascote/ChefGuia.tsx` |
+| Falas e conversa do Ed | `src/components/mascote/EdConversa.tsx` |
+| Desenho e gestos do Ed | `src/components/mascote/ChefEd.tsx` e `Rosto.tsx` |
+| Seção ED Salada, ED Bacon e ED Camarão | `src/components/home/Trio.tsx` |
+| Cores e trajeto do mapa | `src/lib/mapa.ts` |
 | Fotos | `public/images` |
 | Mascote, chef, padrão da embalagem | `public/marca` |
 
+## Mapa
+
+O mapa usa dados do OpenStreetMap servidos pelo OpenFreeMap, sem chave nem cadastro. Se ele não carregar, entra o mapa incorporado do Google. "Como chegar" abre a rota no Google Maps.
+
 ## Fotos
 
-São as fotos oficiais do cardápio na plataforma de pedidos (700 x 700 px), recortadas por software. As usadas em tamanho grande, em `public/images/destaques`, foram ampliadas para 1400 px. No recorte do ED Camarão, uma cebolinha solta na frente do pão foi removida. Para trocar uma foto, substitua o arquivo mantendo o nome.
+Os burgers são as fotos reais do cardápio (700 x 700 px), recortadas, ampliadas e retocadas em luz e cor. Os cenários foram modelados e renderizados em 3D, e o burger real entra por cima; nenhum ingrediente foi acrescentado.
+
+- `public/images/campanha`: cenas prontas, em versão larga (`-l`) e de celular (`-p`). Nas do trio, o burger é uma camada à parte, posicionada por `src/data/cenas.json`.
+- `public/images/destaques`: recortes grandes, com fundo transparente.
+- `public/images/produtos`: recortes e fotos do cardápio.
+
+Para trocar uma foto, substitua o arquivo mantendo o nome.

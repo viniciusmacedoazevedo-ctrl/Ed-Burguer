@@ -48,8 +48,8 @@ export function ItemBurger({ p, aoAbrir }: Props) {
 export function ItemCombo({ p, aoAbrir }: Props) {
   return (
     <article className="group grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 sm:gap-6">
-      <button type="button" onClick={() => aoAbrir(p)} tabIndex={-1} aria-hidden className="relative aspect-[4/5] overflow-hidden rounded-t-[2.6rem] rounded-b-lg bg-gelo sm:aspect-square">
-        <Image src={p.imagem} alt="" fill sizes="(min-width: 1024px) 20vw, 40vw" className="object-cover object-[45%_60%] transition-transform duration-700 ease-prensa group-hover:scale-[1.06]" />
+      <button type="button" onClick={() => aoAbrir(p)} tabIndex={-1} aria-hidden className="relative aspect-[4/5] overflow-hidden rounded-t-[2.6rem] rounded-b-lg bg-coral sm:aspect-square">
+        <Image src={p.imagem} alt="" fill sizes="(min-width: 1024px) 20vw, 40vw" className="object-cover transition-transform duration-700 ease-prensa group-hover:scale-[1.06]" />
       </button>
       <div className="flex min-w-0 flex-col items-start py-1">
         {p.selo && <Selo>{p.selo}</Selo>}

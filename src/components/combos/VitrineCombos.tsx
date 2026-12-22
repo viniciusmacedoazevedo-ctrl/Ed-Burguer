@@ -15,10 +15,10 @@ export function VitrineCombos() {
     <div className="grid gap-x-14 lg:grid-cols-[1fr_1.1fr]">
       <div className="relative hidden lg:block">
         <div className="sticky top-28">
-          <div className="pao-grande relative aspect-[1/1.02] max-h-[76svh] w-full overflow-hidden bg-white">
+          <div className="pao-grande relative aspect-[1/1.02] max-h-[76svh] w-full overflow-hidden bg-coral">
             <AnimatePresence initial={false}>
               <motion.div key={c.id} className="absolute inset-0" initial={{ clipPath: "inset(100% 0 0 0)", scale: 1.15 }} animate={{ clipPath: "inset(0% 0 0 0)", scale: 1 }} exit={{ opacity: 0.99 }} transition={{ duration: 0.65, ease: [0.2, 0.9, 0.25, 1] }}>
-                <Image src={c.imagem} alt={`${c.nome}: ${c.descricao}`} fill sizes="45vw" quality={85} className="object-cover object-[50%_60%]" />
+                <Image src={c.imagem} alt={`${c.nome}: ${c.descricao}`} fill sizes="45vw" quality={85} className="object-cover" />
               </motion.div>
             </AnimatePresence>
           </div>
@@ -29,8 +29,8 @@ export function VitrineCombos() {
         {combosBurger.map((p, i) => (
           <li key={p.id} onPointerEnter={(e) => e.pointerType === "mouse" && setAtivo(i)} onFocus={() => setAtivo(i)} className="border-b-[3px] border-tinta py-7 first:pt-0 lg:py-9 lg:first:pt-4">
             <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 lg:block">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-t-[2.6rem] rounded-b-lg bg-gelo lg:hidden">
-                <Image src={p.imagem} alt={`${p.nome}: ${p.descricao}`} fill sizes="40vw" className="object-cover object-[45%_60%]" />
+              <div className="relative aspect-[4/5] overflow-hidden rounded-t-[2.6rem] rounded-b-lg bg-coral lg:hidden">
+                <Image src={p.imagem} alt={`${p.nome}: ${p.descricao}`} fill sizes="40vw" className="object-cover" />
               </div>
               <div className="flex flex-col">
                 <h3 className={`titulo origin-left text-[clamp(1.25rem,5.6vw,2.2rem)] transition duration-500 ease-prensa lg:text-[clamp(2.2rem,3.4vw,4rem)] ${i === ativo ? "lg:translate-x-3 lg:text-brasa" : ""}`}>{p.nome}</h3>

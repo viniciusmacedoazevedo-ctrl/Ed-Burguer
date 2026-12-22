@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Dela_Gothic_One, Familjen_Grotesk } from "next/font/google";
 import { Cabecalho } from "@/components/layout/Cabecalho";
 import { Rodape } from "@/components/layout/Rodape";
-import { ChefGuia } from "@/components/mascote/ChefGuia";
+import { EdConversa } from "@/components/mascote/EdConversa";
 import { ProvedorMovimento } from "@/components/ui/ProvedorMovimento";
 import { site, urlDoSite } from "@/data/site";
 import { dadosEstruturados } from "@/lib/seo";
@@ -41,7 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Cabecalho />
           <main id="conteudo">{children}</main>
           <Rodape />
-          <ChefGuia />
+          <EdConversa />
         </ProvedorMovimento>
       </body>
     </html>

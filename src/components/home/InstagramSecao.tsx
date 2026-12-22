@@ -8,13 +8,13 @@ import { IconeInstagram } from "@/components/ui/IconeInstagram";
 import { TituloPrensado } from "@/components/ui/TituloPrensado";
 import { site } from "@/data/site";
 
-/** Fotos da casa, não publicações: o feed real está a um toque de distância. */
+/** Fotos de campanha, não publicações: o feed real está a um toque de distância. */
 const fotos = [
-  { src: "ed-sertanejo-foto", alt: "ED Sertanejo", x: -154, giro: -13, y: 26 },
-  { src: "batata-cheddar-bacon", alt: "Batata Cheddar e Bacon", x: -79, giro: -6, y: 5 },
-  { src: "ed-camarao-foto", alt: "ED Camarão", x: 0, giro: 1.5, y: -2 },
-  { src: "smash-acebolado-foto", alt: "Smash Acebolado", x: 79, giro: 7, y: 6 },
-  { src: "ed-cheddar-foto", alt: "ED Cheddar", x: 154, giro: 14, y: 28 },
+  { src: "ed-cheddar", alt: "ED Cheddar", x: -154, giro: -13, y: 26 },
+  { src: "smash-acebolado", alt: "Smash Acebolado", x: -79, giro: -6, y: 5 },
+  { src: "ed-crispy", alt: "ED Crispy", x: 0, giro: 1.5, y: -2 },
+  { src: "smash-bacon", alt: "Smash Bacon", x: 79, giro: 7, y: 6 },
+  { src: "edzinho", alt: "Edzinho", x: 154, giro: 14, y: 28 },
 ];
 
 export function InstagramSecao() {
@@ -65,7 +65,7 @@ function Foto({ src, alt, x, giro, y, abre, ordem }: (typeof fotos)[number] & { 
   return (
     <motion.div style={{ x: px, y: py, rotate, zIndex: 5 - Math.abs(2 - ordem) }} className="absolute left-1/2 top-0 w-[43vw] max-w-[23rem] origin-bottom sm:w-[29vw] lg:w-[23vw]">
       <div className="overflow-hidden rounded-lg border-[0.5rem] border-white bg-white shadow-[0_14px_30px_rgb(22_22_22/0.3)] transition-transform duration-500 ease-prensa lg:border-[0.7rem] lg:hover:-translate-y-5">
-        <Image src={`/images/produtos/${src}.webp`} alt={alt} width={640} height={640} sizes="(min-width: 1024px) 23vw, 43vw" className="aspect-[4/5] w-full rounded-sm object-cover" />
+        <Image src={`/images/campanha/${src}.webp`} alt={alt} width={900} height={900} sizes="(min-width: 1024px) 23vw, 43vw" className="aspect-[4/5] w-full rounded-sm object-cover" />
       </div>
     </motion.div>
   );

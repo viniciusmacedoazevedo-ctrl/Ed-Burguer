@@ -4,7 +4,7 @@
  */
 const base = process.argv[2] ?? "http://localhost:3000";
 const PEDIDOS = "https://edburger.com.br/edburger";
-const rotas = ["/", "/cardapio", "/destaques", "/combos"];
+const rotas = ["/", "/cardapio", "/combos"];
 const externosPermitidos = [PEDIDOS, "https://www.instagram.com/edburgerof/", "https://wa.me/5584996526189", "https://www.google.com/maps/dir/"];
 
 /** Tabela de preços do briefing, escrita à parte dos dados do site de propósito. */
@@ -33,7 +33,7 @@ const imagens = new Set();
 let pedidos = 0;
 
 for (const [rota, html] of Object.entries(paginas)) {
-  checar((html.match(/<h1[\s>]/g) ?? []).length === 1 || rota === "/destaques", `${rota} deveria ter um h1`);
+  checar((html.match(/<h1[\s>]/g) ?? []).length === 1, `${rota} deveria ter um h1`);
   checar(/<title>[^<]+<\/title>/.test(html) && /name="description"/.test(html), `${rota} sem título ou descrição`);
   for (const [, atributos, dentro] of html.matchAll(/<a\s([^>]*)>(.*?)<\/a>/gs)) {
     const href = (atributos.match(/href="([^"]*)"/)?.[1] ?? "").replaceAll("&amp;", "&");

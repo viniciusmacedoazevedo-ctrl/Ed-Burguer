@@ -26,7 +26,7 @@ export function Cardapio() {
     <>
       <BarraCategorias categorias={categorias} />
       {categorias.map((c) => (
-        <section key={c.id} id={c.id} aria-labelledby={`t-${c.id}`} data-chef={c.id === "acompanhamentos" ? "pedir" : undefined} className={`margem relative overflow-clip py-16 lg:py-28 ${fundos[c.id]}`}>
+        <section key={c.id} id={c.id} aria-labelledby={`t-${c.id}`} data-ed={c.id === "acompanhamentos" ? "pedir" : c.id === "burgers" ? "escolha" : undefined} className={`margem relative overflow-clip py-16 lg:py-28 ${fundos[c.id]}`}>
           <div className="relative z-10 mx-auto max-w-[90rem]">
             <div id={`t-${c.id}`} className="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-3 lg:mb-16">
               <TituloPrensado texto={c.nome} className="text-[clamp(2.3rem,10vw,3.4rem)] lg:text-[clamp(3.6rem,6.4vw,6.6rem)]" />

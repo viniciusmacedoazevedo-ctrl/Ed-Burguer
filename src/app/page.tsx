@@ -1,16 +1,18 @@
 import { CombosHome } from "@/components/home/CombosHome";
-import { Experiencia } from "@/components/home/Experiencia";
-import { Favoritos } from "@/components/home/Favoritos";
 import { Hero } from "@/components/home/Hero";
 import { InstagramSecao } from "@/components/home/InstagramSecao";
 import { Localizacao } from "@/components/home/Localizacao";
+import { Mordida } from "@/components/home/Mordida";
+import { Sertanejo } from "@/components/home/Sertanejo";
+import { Trio } from "@/components/home/Trio";
 
 export default function Inicio() {
   return (
     <>
       <Hero />
-      <Favoritos />
-      <Experiencia />
+      <Trio />
+      <Mordida />
+      <Sertanejo />
       <CombosHome />
       <InstagramSecao />
       <Localizacao />

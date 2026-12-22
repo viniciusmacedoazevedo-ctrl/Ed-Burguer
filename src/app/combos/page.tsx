@@ -1,6 +1,7 @@
 import { Bike } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
+import { ChefEd } from "@/components/mascote/ChefEd";
 import { VitrineCombos } from "@/components/combos/VitrineCombos";
 import { BotaoPedir } from "@/components/ui/Botao";
 import { Preco } from "@/components/ui/Preco";
@@ -26,7 +27,7 @@ export default function PaginaCombos() {
           <Surgir de="esquerda" className="ml-auto w-60 sm:w-80 lg:w-full lg:max-w-md">
             <div className="relative">
               <div className="absolute inset-x-0 bottom-0 top-[20%] rounded-t-full bg-coral" />
-              <Image src="/marca/chef-aponta.svg" alt="Chef Ed apontando para os combos" width={1190} height={1370} unoptimized className="relative h-auto w-full" />
+              <ChefEd pose="joia" humor="feliz" titulo="Chef Ed fazendo joinha" className="relative block w-full" />
             </div>
           </Surgir>
         </div>
@@ -76,7 +77,7 @@ export default function PaginaCombos() {
         </div>
       </section>
 
-      <section aria-labelledby="combo-burger" data-chef="pedir" className="margem bg-gelo py-20 lg:py-32">
+      <section aria-labelledby="combo-burger" data-ed="pedir" className="margem bg-gelo py-20 lg:py-32">
         <div id="combo-burger"><TituloPrensado texto="Combos Burger 150g" className="mb-12 max-w-[8em] text-[clamp(2.5rem,11vw,4rem)] lg:mb-16 lg:max-w-none lg:text-[clamp(4rem,6.4vw,7rem)]" /></div>
         <VitrineCombos />
       </section>

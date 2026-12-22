@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ChefEd } from "@/components/mascote/ChefEd";
 import { Cardapio } from "@/components/produtos/Cardapio";
 import { Surgir } from "@/components/ui/Surgir";
 import { TituloPrensado } from "@/components/ui/TituloPrensado";
@@ -21,7 +21,7 @@ export default function PaginaCardapio() {
           </div>
           <Surgir de="direita" className="-mr-3 w-28 self-end sm:w-44 lg:mr-0 lg:w-72">
             <div className="rounded-t-full bg-coral pt-3 lg:pt-6">
-              <Image src="/marca/chef-aceno.svg" alt="Chef Ed dando as boas-vindas ao cardápio" width={1010} height={1370} unoptimized className="h-auto w-full" />
+              <ChefEd pose="acena" titulo="Chef Ed dando as boas-vindas ao cardápio" className="block w-full" />
             </div>
           </Surgir>
         </div>
