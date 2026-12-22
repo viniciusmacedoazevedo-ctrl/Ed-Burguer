@@ -120,6 +120,7 @@
 /* Comanda: papel com a borda de baixo picotada. */
 .comanda { --d: 14px; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--d) 100%; }
 
+@keyframes story { from { transform: scaleX(0); } }
 @keyframes girar { to { rotate: 360deg; } }
 @keyframes esteira { to { background-position-x: -220px; } }
 @keyframes flutuar { 50% { translate: 0 -10px; } }

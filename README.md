@@ -30,7 +30,7 @@ Com o site no ar em `localhost:3000`, `npm run test:site` confere links, âncora
 | Falas e conversa do Ed | `src/components/mascote/EdConversa.tsx` |
 | Desenho e gestos do Ed | `src/components/mascote/ChefEd.tsx` e `Rosto.tsx` |
 | Avaliações do Google | `src/data/avaliacoes.ts` |
-| Fotos do Instagram na página inicial | `src/data/instagram.ts` |
+| Stories do celular na seção do Instagram | `src/data/instagram.ts` |
 | Código de cada produto na plataforma de pedidos | `codigos`, no fim de `src/data/cardapio.ts` |
 | Cardápio em abas da página inicial | `src/components/home/CardapioHome.tsx` |
 | Seção ED Salada, ED Bacon e ED Camarão | `src/components/home/Trio.tsx` |
