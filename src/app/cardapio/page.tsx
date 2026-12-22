@@ -17,7 +17,6 @@ export default function PaginaCardapio() {
         <div className="margem mx-auto grid grid-cols-[1fr_auto] items-end gap-4 pt-28 lg:pt-36">
           <div className="pb-10 lg:pb-20">
             <TituloPrensado as="h1" texto="Cardápio" className="text-[clamp(2.7rem,12.6vw,5rem)] lg:text-[clamp(6rem,12.5vw,14rem)]" />
-            <p className="mt-4 max-w-md text-lg text-white/85 lg:mt-6 lg:text-2xl">Escolha por aqui e peça na nossa página de pedidos.</p>
           </div>
           <Surgir de="direita" className="-mr-3 w-28 self-end sm:w-44 lg:mr-0 lg:w-72">
             <div className="rounded-t-full bg-coral pt-3 lg:pt-6">

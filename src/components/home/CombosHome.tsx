@@ -1,33 +1,24 @@
-"use client";
-
-import { motion, useScroll, useTransform } from "motion/react";
 import { Bike } from "lucide-react";
 import Image from "next/image";
-import { useRef } from "react";
 import { ChefEd } from "@/components/mascote/ChefEd";
 import { Botao, BotaoPedir } from "@/components/ui/Botao";
 import { Preco } from "@/components/ui/Preco";
 import { Surgir } from "@/components/ui/Surgir";
 import { TituloPrensado } from "@/components/ui/TituloPrensado";
 import { combosDividir, combosSmash } from "@/data/cardapio";
-import { useReduzido } from "@/lib/useReduzido";
 
 const [casal, amigos] = combosDividir;
 
 export function CombosHome() {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduzido = useReduzido();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const scale = useTransform(scrollYProgress, [0, 0.6], reduzido ? [1, 1] : [1.16, 1]);
   return (
     <section data-ed="combos" className="relative overflow-clip bg-[#0c0808] text-white">
       {/* Combo Amigos: a mesa inteira */}
-      <div ref={ref} className="relative lg:min-h-svh">
-        <motion.div style={{ scale }} className="relative aspect-[4/5] w-full origin-[60%_60%] lg:absolute lg:inset-0 lg:aspect-auto">
+      <div className="relative lg:min-h-svh">
+        <div className="relative aspect-[4/5] w-full origin-[60%_60%] lg:absolute lg:inset-0 lg:aspect-auto">
           <Image src="/images/campanha/amigos-p.webp" alt={`${amigos.nome}: ${amigos.descricao}`} fill sizes="100vw" quality={85} className="object-cover object-[50%_28%] lg:hidden" />
           <Image src="/images/campanha/amigos-l.webp" alt={`${amigos.nome}: ${amigos.descricao}`} fill sizes="100vw" quality={85} className="object-cover object-[80%_60%] max-lg:hidden" />
           <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-[#0c0808] to-transparent" />
-        </motion.div>
+        </div>
         <div className="margem relative z-10 -mt-14 lg:mt-0 lg:flex lg:min-h-svh lg:w-[56%] lg:flex-col lg:justify-center">
           <TituloPrensado texto="Fome dividida, conta também." className="text-[11.4vw] leading-[0.98]! lg:text-[6.1vw]" />
           <Surgir className="mt-6 lg:mt-9">

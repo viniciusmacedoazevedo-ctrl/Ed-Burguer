@@ -109,6 +109,12 @@
   }
 }
 
+/* A seta do mouse é o próprio Ed; em cima de algo clicável, ela acende. */
+@media (hover: hover) and (pointer: fine) {
+  html { cursor: image-set(url("/marca/cursor-seta.png") 1x, url("/marca/cursor-seta@2x.png") 2x) 2 2, auto; }
+  a, button, [role="tab"], .cursor-pointer { cursor: image-set(url("/marca/cursor-mao.png") 1x, url("/marca/cursor-mao@2x.png") 2x) 2 2, pointer; }
+}
+
 .sombra-chapa { filter: drop-shadow(0 22px 18px rgb(22 22 22 / 0.28)); }
 
 @keyframes girar { to { rotate: 360deg; } }

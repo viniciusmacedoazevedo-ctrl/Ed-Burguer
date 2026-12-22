@@ -1,8 +1,8 @@
 "use client";
 
-import { animate, motion, useMotionValue, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
+import { animate, motion, useMotionValue, useTransform, type MotionValue } from "motion/react";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { MascoteViva } from "@/components/mascote/Rosto";
 import type { Humor } from "@/components/mascote/Rosto";
 import { Botao, BotaoPedir } from "@/components/ui/Botao";
@@ -17,7 +17,6 @@ const suave = [0.2, 0.9, 0.25, 1] as const;
  * que cai em cima das letras. Tudo em --u, que cabe em qualquer tela.
  */
 export function Hero() {
-  const secao = useRef<HTMLElement>(null);
   const reduzido = useReduzido();
   const queda = useMotionValue(0);
   const prensada = useMotionValue(0);
@@ -37,16 +36,8 @@ export function Hero() {
     return () => { a.stop(); b.stop(); clearTimeout(t1); clearTimeout(t2); };
   }, [queda, prensada, reduzido]);
 
-  const { scrollYProgress } = useScroll({ target: secao, offset: ["start start", "end start"] });
-  const r = useSpring(scrollYProgress, { stiffness: 140, damping: 28 });
-  const k = reduzido ? 0 : 1;
-  const peso = useTransform([prensada, r], ([p, v]: number[]) => p * Math.max(0, 1 - v * 2.6 * k));
-  const burgerY = useTransform([queda, r], ([q, v]: number[]) => `${(q - 1) * 190 - v * 46 * k}%`);
-  const burgerGiro = useTransform([queda, r], ([q, v]: number[]) => (q - 1) * 14 + v * 12 * k);
-  const edY = useTransform(r, (v) => `${v * 26 * k}%`);
-  const edGiro = useTransform(r, (v) => v * -10 * k);
-  const solGiro = useTransform(r, (v) => v * 60 * k);
-  const nomeY = useTransform(r, (v) => `${v * 34 * k}%`);
+  const burgerY = useTransform(queda, (q) => `${(q - 1) * 190}%`);
+  const burgerGiro = useTransform(queda, (q) => (q - 1) * 14);
 
   const clique = () => {
     setHumor("pisca");
@@ -55,10 +46,10 @@ export function Hero() {
   };
 
   return (
-    <section ref={secao} className="hero relative isolate flex min-h-svh flex-col overflow-clip bg-coral text-tinta">
+    <section className="hero relative isolate flex min-h-svh flex-col overflow-clip bg-coral text-tinta">
       <h1 className="sr-only">Ed Burger, hamburgueria artesanal em Natal/RN</h1>
-      <motion.div aria-hidden style={{ rotate: solGiro }} className="absolute left-1/2 top-[46%] -z-10 aspect-square w-[max(130vw,130svh)] -translate-x-1/2 -translate-y-1/2 opacity-25">
-        <div className="size-full bg-brasa [mask:url(/marca/sol.svg)_center/contain_no-repeat]" />
+      <motion.div aria-hidden className="absolute left-1/2 top-[46%] -z-10 aspect-square w-[max(130vw,130svh)] -translate-x-1/2 -translate-y-1/2 opacity-25">
+        <div className="size-full animate-[girar_90s_linear_infinite] bg-brasa [mask:url(/marca/sol.svg)_center/contain_no-repeat]" />
       </motion.div>
 
       <div className="relative mx-auto mt-auto w-[calc(var(--u)*100)] max-lg:pt-18 lg:pt-22">
@@ -70,10 +61,10 @@ export function Hero() {
           >
             Feito na chapa. Marcado na memória.
           </motion.p>
-          <motion.p aria-hidden style={{ y: nomeY }} className="titulo absolute bottom-[-1.5%] left-[3%] text-[calc(var(--u)*21.5)] leading-[0.8]! tracking-[-0.03em]! text-white lg:bottom-0 lg:left-[3.6%] lg:text-[calc(var(--u)*17.6)]">
+          <motion.p aria-hidden className="titulo absolute bottom-[-1.5%] left-[3%] text-[calc(var(--u)*21.5)] leading-[0.8]! tracking-[-0.03em]! text-white lg:bottom-0 lg:left-[3.6%] lg:text-[calc(var(--u)*17.6)]">
             {["E", "D"].map((l, i) => <Entra key={l} i={i}>{l}</Entra>)}
           </motion.p>
-          <motion.div style={{ y: edY, rotate: edGiro }} className="absolute bottom-[-9%] right-[-3%] z-20 w-[calc(var(--u)*63)] lg:bottom-[-17%] lg:left-[30.5%] lg:right-auto lg:w-[calc(var(--u)*33)]">
+          <motion.div className="absolute bottom-[-9%] right-[-3%] z-20 w-[calc(var(--u)*63)] lg:bottom-[-17%] lg:left-[30.5%] lg:right-auto lg:w-[calc(var(--u)*33)]">
             <motion.button
               type="button" onClick={clique} aria-label="Cumprimentar o Ed"
               initial={reduzido ? false : { scale: 0, rotate: -50 }} animate={{ scale: 1, rotate: 4 }} whileHover={{ rotate: -2, scale: 1.03 }} whileTap={{ scale: 0.9, rotate: 10 }}
@@ -89,8 +80,8 @@ export function Hero() {
         </div>
 
         {/* Segunda linha: BURGER, de ponta a ponta */}
-        <motion.p aria-hidden style={{ y: nomeY }} className="titulo relative z-10 flex justify-center pt-[calc(var(--u)*1.6)] text-[calc(var(--u)*17.9)] leading-[0.8]! tracking-[-0.03em]! text-white">
-          {"BURGER".split("").map((l, i) => <Letra key={i} letra={l} cede={CEDE[i]} peso={peso} i={i + 2} />)}
+        <motion.p aria-hidden className="titulo relative z-10 flex justify-center pt-[calc(var(--u)*1.6)] text-[calc(var(--u)*17.9)] leading-[0.8]! tracking-[-0.03em]! text-white">
+          {"BURGER".split("").map((l, i) => <Letra key={i} letra={l} cede={CEDE[i]} peso={prensada} i={i + 2} />)}
         </motion.p>
 
         {/* No celular o burger entra por baixo do nome */}
@@ -102,9 +93,8 @@ export function Hero() {
       <div className="relative z-10 mt-[calc(var(--u)*2)] bg-tinta text-white max-lg:mt-0">
         <motion.div
           initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: reduzido ? 0 : 0.9, ease: suave }}
-          className="margem flex flex-col gap-3 pb-6 pt-[calc(var(--u)*10)] sm:flex-row sm:items-center lg:gap-4 lg:py-5"
+          className="margem flex flex-col gap-3 pb-6 pt-[calc(var(--u)*10)] sm:flex-row sm:items-center sm:justify-center lg:gap-4 lg:py-5"
         >
-          <p className="mr-auto text-lg font-semibold max-lg:sr-only lg:text-xl">Hamburgueria artesanal. Tirol, Natal/RN.</p>
           <BotaoPedir tamanho="g" />
           <Botao href="/cardapio" tom="vazado" tamanho="g">CONHEÇA NOSSO CARDÁPIO</Botao>
         </motion.div>

@@ -26,7 +26,6 @@ export function InstagramSecao() {
       <div className="margem flex flex-col items-center text-center">
         <IconeInstagramSelo />
         <div id="instagram"><TituloPrensado texto="Siga o sabor." className="mt-6 text-[clamp(2.4rem,10vw,6.6rem)]" /></div>
-        <p className="mt-4 max-w-md text-lg font-medium lg:text-xl">A família Ed Burger também está no Instagram.</p>
       </div>
 
       <a href={site.instagram.url} target="_blank" rel="noopener noreferrer" aria-label={`Abrir ${site.instagram.usuario} no Instagram (abre em nova aba)`} className="group mt-10 block lg:mt-14">

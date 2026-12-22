@@ -9,7 +9,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { destaques, precoBR } from "@/data/cardapio";
 import { site } from "@/data/site";
 import { avisarBurger, ouvirBurger } from "@/lib/ed";
-import { CabecaChef, ChefEd, type Pose } from "./ChefEd";
+import { ChefEd, type Pose } from "./ChefEd";
+import { EdVoador } from "./EdVoador";
 import type { Humor } from "./Rosto";
 
 /** Falas curtas que aparecem nos trechos marcados com data-ed, uma vez cada. */
@@ -41,6 +42,8 @@ export function EdConversa() {
   const [humor, setHumor] = useState<Humor>("normal");
   const [encolhido, setEncolhido] = useState(false);
   const [falas, setFalas] = useState<Fala[]>([]);
+  /** O gesto do Ed acompanha o trecho da página que está na tela. */
+  const [poseDaVez, setPoseDaVez] = useState<Pose>("acena");
   const [etapa, setEtapa] = useState<Etapa>("inicio");
   const [qual, setQual] = useState(0);
   const [pensando, setPensando] = useState(false);
@@ -78,7 +81,9 @@ export function EdConversa() {
     const olho = new IntersectionObserver((es) => {
       for (const e of es) {
         const chave = (e.target as HTMLElement).dataset.ed as keyof typeof dicas;
-        if (e.isIntersecting && dicas[chave]) soltarDica(chave, dicas[chave]);
+        if (!e.isIntersecting || !dicas[chave]) continue;
+        setPoseDaVez(({ favoritos: "aponta-esq", local: "aponta-esq", combos: "joia", pedir: "joia" } as Partial<Record<keyof typeof dicas, Pose>>)[chave] ?? "acena");
+        soltarDica(chave, dicas[chave]);
       }
     }, { rootMargin: "-40% 0px -40% 0px" });
     document.querySelectorAll("[data-ed]").forEach((el) => olho.observe(el));
@@ -94,8 +99,8 @@ export function EdConversa() {
     let t: ReturnType<typeof setTimeout>;
     const medir = () => {
       const x = window.innerWidth, y = window.innerHeight;
-      const pontos = [[44, 44], [20, 20], [74, 24], [24, 74], [76, 76], [106, 40], [106, 84]];
-      const ocupado = pontos.some(([dx, dy]) => document.elementsFromPoint(x - dx, y - dy).some((el) => !el.closest("[data-ed-widget]") && el.closest("a, button, [role=tab], input")));
+      const pontos = x < 640 ? [[30, 30], [70, 30], [110, 40], [30, 80], [70, 90], [110, 90], [60, 130]] : [[40, 40], [100, 40], [170, 50], [40, 110], [110, 120], [175, 110], [60, 190], [130, 190]];
+      const ocupado = pontos.some(([dx, dy]) => document.elementsFromPoint(x - dx, y - dy).some((el) => !el.closest("[data-ed-widget]") && el.closest("a, button, [role=tab], input, li, p, h2, h3")));
       setEncolhido(ocupado);
     };
     let base = window.scrollY;
@@ -247,13 +252,13 @@ export function EdConversa() {
       </AnimatePresence>
 
       {!aberto && (
-        <motion.div animate={{ x: encolhido && !dica ? "58%" : 0, y: encolhido && !dica ? "22%" : 0 }} transition={{ type: "spring", stiffness: 260, damping: 24 }} className="flex items-end gap-2">
+        <motion.div animate={{ x: encolhido && !dica ? "26%" : 0, y: encolhido && !dica ? "26%" : 0, scale: encolhido && !dica ? 0.55 : 1 }} transition={{ type: "spring", stiffness: 260, damping: 24 }} className="flex origin-bottom-right items-end gap-1">
           <div aria-live="polite">
             <AnimatePresence>
               {dica && (
                 <motion.div
                   key={dica.texto} initial={{ opacity: 0, scale: 0.6, x: 30 }} animate={{ opacity: 1, scale: 1, x: 0 }} exit={{ opacity: 0, scale: 0.7, x: 20, transition: { duration: 0.18 } }} transition={{ type: "spring", stiffness: 380, damping: 20 }}
-                  className="pointer-events-auto relative mb-9 max-w-[min(17rem,calc(100vw-7.5rem))] origin-bottom-right rounded-2xl rounded-br-sm border-[3px] border-tinta bg-white py-2.5 pl-4 pr-9 text-[0.98rem] font-medium leading-snug text-tinta"
+                  className="pointer-events-auto relative mb-24 max-w-[min(17rem,calc(100vw-7.5rem))] origin-bottom-right rounded-2xl rounded-br-sm border-[3px] border-tinta bg-white py-2.5 pl-4 pr-9 text-[0.98rem] font-medium leading-snug text-tinta"
                 >
                   <p>{dica.texto}</p>
                   {dica.acao && (dica.href
@@ -268,12 +273,9 @@ export function EdConversa() {
             ref={botao} type="button" onClick={() => abrir()} aria-haspopup="dialog" aria-label="Conversar com o Ed"
             initial={{ scale: 0, y: 80 }} animate={{ scale: 1, y: 0 }} transition={{ type: "spring", stiffness: 220, damping: 15, delay: 1.8 }}
             whileHover={{ scale: 1.08, rotate: -4 }} whileTap={{ scale: 0.88, rotate: 8 }} onHoverStart={() => setHumor("surpreso")} onHoverEnd={() => setHumor("normal")}
-            className="pointer-events-auto relative size-18 shrink-0 sm:size-22"
+            className="pointer-events-auto relative w-26 shrink-0 sm:w-44"
           >
-            <span className="absolute inset-x-0 bottom-0 top-[18%] rounded-full border-4 border-tinta bg-cheddar" />
-            <span className="absolute inset-0 overflow-hidden rounded-b-full [clip-path:inset(-1rem_0_4px_0_round_0_0_999px_999px)]">
-              <CabecaChef humor={humor} falando={!!dica} className="absolute left-[12%] top-0 w-[80%]" />
-            </span>
+            <EdVoador pose={poseDaVez} humor={humor} falando={!!dica} className="w-full" />
           </motion.button>
         </motion.div>
       )}

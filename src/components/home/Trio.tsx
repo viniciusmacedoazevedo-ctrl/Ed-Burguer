@@ -257,7 +257,7 @@ export function Trio() {
             <motion.div key={p.id} initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0, transition: { duration: 0.6, delay: 0.45, ease: suave } }} exit={{ opacity: 0, transition: { duration: 0.12 } }}>
               {p.selo && <p className="mb-3 w-fit -rotate-2 baixa:mb-2 rounded-md bg-cheddar px-3 py-1 font-bold text-tinta">{p.selo}</p>}
               <h3 className="titulo text-[1.9rem] leading-[1.05]! lg:text-[2.6rem] baixa:text-[1.6rem]!"><span className="sr-only">{p.nome}. </span>{cena.frase}</h3>
-              <p className="mt-3 text-[1.04rem] font-medium leading-snug lg:text-lg baixa:sr-only">{p.descricao}</p>
+              <p className="mt-3 text-[1.04rem] font-medium leading-snug sr-only">{p.descricao}</p>
               <div className="mt-5 flex flex-wrap items-end justify-between gap-x-5 gap-y-4 lg:block baixa:mt-3!">
                 <Preco valor={p.preco} className="text-[2.7rem] lg:text-[4.2rem] baixa:text-[3rem]!" />
                 <BotaoPedir tom={cena.botao} tamanho="g" className="max-lg:grow lg:mt-5 baixa:mt-3!" sobre={p.nome}>PEDIR {p.nome.toUpperCase()}</BotaoPedir>

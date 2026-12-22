@@ -22,7 +22,6 @@ export default function PaginaCombos() {
         <div className="margem grid items-end gap-6 pt-28 lg:grid-cols-[1.3fr_1fr] lg:pt-36">
           <div className="lg:pb-20">
             <TituloPrensado as="h1" texto="Burger, batata e bebida." className="text-[clamp(2.9rem,13.5vw,5.5rem)] lg:text-[clamp(5rem,8.8vw,10.5rem)]" />
-            <p className="mt-6 max-w-md text-lg text-white/85 lg:text-2xl">Doze combos: quatro de smash, seis de 150g e dois para dividir.</p>
           </div>
           <Surgir de="esquerda" className="ml-auto w-60 sm:w-80 lg:w-full lg:max-w-md">
             <div className="relative">
