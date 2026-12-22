@@ -17,7 +17,7 @@ Com o site no ar em `localhost:3000`, `npm run test:site` confere links, âncora
 
 ## Antes de publicar
 
-- **Horário:** os materiais se contradizem (todos os dias, 15h às 23h; ou terça a domingo, 18h às 23h). Escolha em `horarioConfirmado`, em `src/data/site.ts`. Enquanto for `null`, o site não mostra horário.
+- **Horário:** publicado como todos os dias, das 15h às 23h (`horarioConfirmado`, em `src/data/site.ts`). O texto "Sobre" da plataforma de pedidos ainda diz terça a domingo, 18h às 23h, e vale corrigir.
 - **Endereço:** o site usa Rua Jundiaí, 432, igual ao cadastro da plataforma de pedidos. O texto "Sobre" de lá ainda diz 438 e vale corrigir.
 
 ## Onde mexer

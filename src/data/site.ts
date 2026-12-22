@@ -32,15 +32,14 @@ export const site = {
 } as const;
 
 /**
- * HORÁRIO DE FUNCIONAMENTO: PENDENTE DE CONFIRMAÇÃO
+ * HORÁRIO DE FUNCIONAMENTO
  *
  * Os materiais da marca se contradizem:
  *   "todos-os-dias"   segunda a domingo, das 15h às 23h (aba Horário)
  *   "terca-a-domingo" terça a domingo, das 18h às 23h (aba Sobre)
  *
- * Para publicar, troque `horarioConfirmado` por uma das chaves acima.
- * Enquanto for `null`, o site não mostra horário nenhum e orienta o cliente
- * a conferir na plataforma de pedidos.
+ * O restaurante confirmou "todos-os-dias". Para mudar, troque `horarioConfirmado`
+ * por outra chave; com `null`, o site não mostra horário nenhum.
  */
 export const horarios = {
   "todos-os-dias": {
@@ -57,7 +56,7 @@ export const horarios = {
   },
 } as const;
 
-export const horarioConfirmado: keyof typeof horarios | null = null;
+export const horarioConfirmado: keyof typeof horarios | null = "todos-os-dias";
 
 export const horario = horarioConfirmado ? horarios[horarioConfirmado as keyof typeof horarios] : null;
 
