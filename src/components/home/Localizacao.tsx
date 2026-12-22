@@ -35,8 +35,8 @@ export function Localizacao() {
           </dl>
         </div>
 
-        <Surgir de="direita" className="relative min-h-[26rem] max-lg:mx-5 max-lg:mb-14 lg:mt-24">
-          <div className="pao-grande absolute inset-0 overflow-hidden bg-gelo lg:rounded-b-none! lg:rounded-tr-none!">
+        <Surgir de="direita" className="relative min-h-[26rem] max-lg:mx-5 max-lg:mb-14 lg:my-24">
+          <div className="absolute inset-0 overflow-hidden rounded-lg rounded-br-[5rem] bg-gelo lg:rounded-none lg:rounded-tl-lg lg:rounded-bl-[9rem]">
             <p className="absolute inset-0 grid place-items-center p-10 text-center text-cinza">Se o mapa não abrir, use o botão Como chegar.</p>
             <iframe
               title={`Mapa: ${site.endereco.completo}`} src={site.mapa.incorporado} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen

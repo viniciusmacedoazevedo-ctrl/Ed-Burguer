@@ -18,8 +18,7 @@ Com o site no ar em `localhost:3000`, `npm run test:site` confere links, âncora
 ## Antes de publicar
 
 - **Horário:** os materiais se contradizem (todos os dias, 15h às 23h; ou terça a domingo, 18h às 23h). Escolha em `horarioConfirmado`, em `src/data/site.ts`. Enquanto for `null`, o site não mostra horário.
-- **Endereço:** o site usa Rua Jundiaí, 432. O texto "Sobre" da plataforma de pedidos ainda diz 438.
-- **ED Camarão:** a descrição na imagem enviada aparece cortada depois de "camarão,". Confira se falta algum ingrediente.
+- **Endereço:** o site usa Rua Jundiaí, 432, igual ao cadastro da plataforma de pedidos. O texto "Sobre" de lá ainda diz 438 e vale corrigir.
 
 ## Onde mexer
 
@@ -34,4 +33,4 @@ Com o site no ar em `localhost:3000`, `npm run test:site` confere links, âncora
 
 ## Fotos
 
-As fotos vieram de capturas de tela pequenas (160 a 360 px) e foram ampliadas e recortadas por software. Nos combos Casal e Amigos, a mascote impressa na caixa foi reaplicada a partir da logo; no recorte do ED Camarão, uma cebolinha solta na frente do pão foi removida. Com os arquivos originais, basta substituir em `public/images` mantendo os nomes.
+São as fotos oficiais do cardápio na plataforma de pedidos (700 x 700 px), recortadas por software. As usadas em tamanho grande, em `public/images/destaques`, foram ampliadas para 1400 px. No recorte do ED Camarão, uma cebolinha solta na frente do pão foi removida. Para trocar uma foto, substitua o arquivo mantendo o nome.
